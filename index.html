@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>1 Year and 4 Months With You 💖</title>
+ <style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    color: #333;
+    overflow-x: hidden;
+  }
+
+  #startOverlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(255,240,245,0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 1s ease;
+  }
+  #startOverlay h1 {
+    font-size: 2.5em;
+    color: #d10068;
+    margin-bottom: 20px;
+  }
+  #startOverlay button {
+    background: #ff3f81;
+    color: #fff;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  #startOverlay button:hover {
+    background: #d10068;
+  }
+
+  header {
+    text-align: center;
+    padding: 40px 20px 20px;
+    color: black;
+    display: none;
+  }
+  header h1 {
+    font-size: 3em;
+    margin: 0;
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  header h2 {
+    font-size: 1.5em;
+    margin: 10px 0 0;
+    font-weight: 400;
+  }
+  @keyframes glow {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px #ff6fa1; }
+    to { text-shadow: 0 0 20px #fff, 0 0 40px #ff3f81; }
+  }
+
+  #introQuote {
+    text-align: center;
+    font-size: 2em;
+    color: #e72d6e;
+    opacity: 0;
+    transition: opacity 2s;
+    margin-top: 20px;
+  }
+
+  .container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    position: relative;
+    display: none; /* hidden until unlock */
+  }
+
+  .container p {
+    font-size: 1.2em;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s forwards;
+  }
+  .container p:nth-of-type(1) { animation-delay: 1s; }
+  .container p:nth-of-type(2) { animation-delay: 1.5s; }
+  .container p:nth-of-type(3) { animation-delay: 2s; }
+  .container p:nth-of-type(4) { animation-delay: 2.5s; }
+  .container p:nth-of-type(5) { animation-delay: 3s; }
+  .container p:nth-of-type(6) { animation-delay: 3.5s; }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .signature {
+    text-align: right;
+    font-style: italic;
+    margin-top: 30px;
+    font-size: 1.1em;
+    color: #ff3f81;
+  }
+
+  .gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+  }
+  .gallery img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff6fa1;
+  }
+
+  .heart {
+    position: fixed;
+    font-size: 1.5rem;
+    animation: floatHeart 6s linear infinite;
+    opacity: 0.7;
+  }
+  @keyframes floatHeart {
+    0% { transform: translateY(0) scale(1); opacity: 0.7; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+  }
+
+  /* Notes popup styling */
+  .notePopup {
+    position: absolute;
+    font-size: 1.3em;
+    color: #d10068;
+    animation: floatNote 3s ease-out forwards;
+    opacity: 0.9;
+    pointer-events: none;
+    z-index: 10000; /* ensure above overlay */
+  }
+  @keyframes floatNote {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    50% { transform: translateY(-50px) scale(1.1); opacity: 0.8; }
+    100% { transform: translateY(-100px) scale(1.2); opacity: 0; }
+  }
+
+  /* Sparkle effect for unlock */
+  .sparkle {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255,255,255,0.6) 10%, transparent 70%);
+    animation: sparkleAnim 2s ease-out forwards;
+    z-index: 9998;
+  }
+  @keyframes sparkleAnim {
+    0% { opacity: 0; }
+    50% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+</style>
+
+</head>
+<body>
+
+<div id="startOverlay">
+  <h1>💖 Surprise Awaits Demon Charot I Love You!!! 💖</h1>
+  <button id="startButton">Click Me 💘</button>
+</div>
+
+<header>
+  <h1>1 Year and 4 Months With You</h1>
+  <h2>January 16, 2026</h2>
+</header>
+
+<div id="introQuote">“Every day with you feels like forever starting again.”</div>
+
+<div class="container">
+  <p>Today marks 1 year and 4 months of us of loving you, growing with you, and choosing you every single day. 
+      Sixteen months may sound simple when said out loud, 
+      but when I look back at everything we’ve been through, it feels like a lifetime of memories, lessons, and emotions all wrapped into one.</p>
+  <p>I know this monthsary comes after some difficult days. We argued in December, and even just recently we had another fight. Those moments hurt, and I don’t want to pretend they didn’t happen. 
+      But what matters most to me is that even through the pain, even through the misunderstandings, my heart still beats for you. 
+      My love for you doesn’t disappear when we clash it grows stronger, because it reminds me that I don’t want to lose you, that I want to keep fighting for us no matter what.</p>
+  <p>I still remember the first time I saw you, how your smile lit up everything around you. That moment is etched in my heart forever. 
+      Since then, you have been my peace, my joy, and my reason to believe in forever. 
+      Even when we argue, even when things feel heavy, I realize more and more that I don’t want to face life without you.
+      You are my safe place, my home, the person I want to wake up to and fall asleep beside for the rest of my days.</p>
+  <p>You have shown me what love truly looks like not just in the easy times, but in the hard ones too. Love isn’t just about laughter and sweet words; it’s about patience, forgiveness, and choosing each other even when it’s hard.
+      You have stood by me through my flaws, my mistakes, and my imperfections, and I am endlessly grateful for your strength, your laughter, and the way you love so deeply.
+      I know I am not perfect, and I am sorry for the hurt we have caused each other. But I promise you this: I will keep learning, keep growing, and keep becoming the man you deserve.</p>
+  <p>Thank you for being my partner, my best friend, and the love I never saw coming but now cannot imagine living without. 
+      Thank you for the late-night talks that make me feel closer to you, the silly moments that make me laugh until my stomach hurts, the quiet support that steadies me when I feel lost, and even the tears that remind me how much we care. 
+      Every memory with you even the imperfect ones is a treasure I will keep close to my heart, because they are all part of our story.</p>
+  <p>Here’s to us, Janna. To the love we have built, the lessons we have learned, and the future we are still creating together.
+      I love you more than words can say, and I will spend every day proving it not just when things are easy, but especially when they are hard.
+      Real love is not about perfection; it is about commitment, resilience, and the promise to keep choosing each other no matter what.</p>
+  <p>And when I think about our future, I see so much more than just monthsaries. I see us building a life together, hand in hand, through every season. I see us sharing a home filled with laughter, warmth, and the little routines that make life beautiful.
+      I see us chasing dreams side by side, supporting each other through every challenge, and celebrating every victory together.
+      I see us traveling, discovering new places, and creating memories that will last a lifetime. I see us growing old together, still holding hands, still choosing each other, still finding joy in the simple moments.</p>
+  <p>I dream of the day when we look back at these months and smile, knowing they were just the beginning of a forever we built together.
+      I dream of a family, of milestones, of anniversaries that stretch far beyond numbers, because our love will not be measured in months or years it will be measured in the way we keep showing up for each other, no matter what.</p>
+  <p>So today, as we celebrate 16 months, I want you to know: I am all in. For every tomorrow, every challenge, every dream we are in this together. I will keep showing up for you, loving you louder, and building a life that feels like home for both of us. You are my heart, my happiness, my forever. 💘</p>
+
+  <div class="signature">
+    Forever yours,<br>
+    <strong style="color:black;">Gil Christian Alamillo</strong>
+  </div>
+
+  <div class="gallery">
+    <img src="janna 1.jpg" alt="Janna 1">
+    <img src="janna2.jpg" alt="Janna 2">
+    <img src="janna 3.jpg" alt="Janna 3">
+    <img src="janna 4.jpg" alt="Janna 4">
+    <img src="janna 5.jpg" alt="Janna 5">
+    <img src="janna 6.jpg" alt="Janna 6">
+    <img src="janna 7.jpg" alt="Janna 7">
+    <img src="janna 8.jpg" alt="Janna 8">
+    <img src="janna 9.jpg" alt="Janna 9">
+    <img src="janna 10.jpg" alt="Janna 10">
+  </div>
+
+  <audio id="bgMusic" src="Zack Tabudlo - Give Me Your Forever (Lyric Video).mp3" loop></audio>
+</div>
+
+<script>
+  // Floating hearts
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.textContent = ['💖','💞','💕'][Math.floor(Math.random()*3)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.top = '100vh';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+  setInterval(createHeart, 400);
+
+  const notes = [
+    "You make my world brighter 🌟",
+    "I’ll always choose you 💘",
+    "Your smile is my sunshine ☀️",
+    "Forever starts with us 💞",
+    "You are my safe place 🏡",
+    "I’m grateful for you 🙏",
+    "You’re my joy and peace 🌸",
+    "I love you endlessly ❤️",
+    "You’re my forever dream ✨",
+    "With you, I’m home 💖"
+  ];
+
+  let clickCount = 0;
+  const btn = document.getElementById('startButton');
+
+  btn.addEventListener('click', () => {
+    clickCount++;
+
+    // Sa unang click pa lang, gawin na siyang absolute para ready gumalaw
+    if (clickCount === 1) {
+      btn.style.position = 'absolute';
+    }
+
+    // Create note popup
+    const popup = document.createElement('div');
+    popup.className = 'notePopup';
+    popup.style.left = Math.random() * 80 + 'vw';
+    popup.style.top = Math.random() * 70 + 'vh';
+
+    if (clickCount === 10) {
+      popup.textContent = "✨ Unlocking your surprise... 💖";
+      popup.style.fontSize = '2em';
+      popup.style.color = '#ff3f81';
+      popup.style.textShadow = '0 0 15px #fff, 0 0 30px #ff3f81';
+
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 2000);
+    } else {
+      popup.textContent = notes[Math.floor(Math.random() * notes.length)];
+    }
+
+    document.body.appendChild(popup);
+    popup.addEventListener('animationend', () => popup.remove());
+
+    // Simula sa 2nd click, gumagalaw na ang button
+    if (clickCount > 1) {
+      randomPosition(btn);
+    }
+
+    // Unlock after 10 clicks
+    if (clickCount >= 10) {
+      startExperience();
+    }
+  });
+
+  function randomPosition(el) {
+    el.style.left = Math.random() * 70 + 'vw';
+    el.style.top = Math.random() * 70 + 'vh';
+    el.style.transform = '';
+  }
+
+  function startExperience() {
+    const overlay = document.getElementById('startOverlay');
+    overlay.style.opacity = '0';
+    setTimeout(() => overlay.style.display = 'none', 1000);
+
+    document.querySelector('header').style.display = 'block';
+    document.querySelector('.container').style.display = 'block';
+
+    setTimeout(() => {
+      document.getElementById('introQuote').style.opacity = '1';
+    }, 1200);
+
+    setInterval(createHeart, 800);
+
+    const music = document.getElementById('bgMusic');
+    fadeInMusic(music);
+  }
+
+  function fadeInMusic(music) {
+    music.volume = 0;
+    music.play();
+    let vol = 0;
+    const fade = setInterval(() => {
+      if (vol < 1) {
+        vol += 0.05;
+        music.volume = vol;
+      } else {
+        clearInterval(fade);
+      }
+    }, 200);
+  }
+</script>
+
+</body>
+</html>
